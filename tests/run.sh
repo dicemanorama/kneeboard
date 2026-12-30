@@ -159,7 +159,8 @@ ok "update" sh "$KB" init claude
 ok "block refreshed" sh -c '! grep -q "OLD TEXT" AGENTS.md'
 ok "text around block kept" sh -c 'grep -q keep-top AGENTS.md && grep -q keep-bottom AGENTS.md'
 ok "one block only" test "$(grep -c kneeboard:begin AGENTS.md)" = 1
-echo 'sh .kneeboard/kneeboard hook || exit 1' > .git/hooks/pre-commit
+# The #! line matters: without it, Windows doesn't treat the hook as executable.
+printf '#!/bin/sh\nsh .kneeboard/kneeboard hook || exit 1\n' > .git/hooks/pre-commit
 ok "manual hook line is recognised" sh .kneeboard/kneeboard on
 said "already active"
 grep -v 'kneeboard:end' AGENTS.md > t && cat t > AGENTS.md && rm t
