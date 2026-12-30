@@ -5,8 +5,9 @@
 ## Now
 
 v0.1.2 lets a user install Kneeboard by giving any agent this repository's link.
-The README holds the steps, and the tests run those exact commands, in PowerShell
-too. No real agent has been tried yet.
+The README holds the steps, and CI runs those exact commands on Linux, macOS and
+Windows (Git Bash and PowerShell). No real agent has been tried yet. Under review
+in pull request #1.
 
 ## Next
 

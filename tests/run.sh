@@ -203,6 +203,7 @@ said "Building it."
 ok "README update" sh -e "$W/install.sh"
 ok "update changes nothing" test -z "$(git status --porcelain)"
 git clone -q . "$W/clone2"; cd "$W/clone2"
+# shellcheck disable=SC2016 # the backticks are Markdown, not a command
 sed -n 's/^   `\(git -c alias.*\)`$/\1/p' AGENTS.md > "$W/on.sh"
 ok "AGENTS.md has the turn-on command" test -s "$W/on.sh"
 ok "turn on in a new clone" sh -e "$W/on.sh"
