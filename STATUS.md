@@ -4,18 +4,23 @@
 
 ## Now
 
-v0.1.2 lets a user install Kneeboard by giving any agent this repository's link.
-The README holds the steps, and CI runs those exact commands on Linux, macOS and
-Windows (Git Bash and PowerShell). Installs are pinned to the release tag, which
-doesn't exist yet. Commented-out hook lines no longer count as active. No real
-agent has been tried yet. Under review in pull request #1.
+v0.1.2 is released: a user can install Kneeboard by giving any agent this
+repository's link. The README's install commands were run on Linux against the real
+tag and work. No real agent has been tried yet.
 
 ## Next
 
-1. Merge #1, then tag that commit `v0.1.2` right away: the README's install command
-   fails until the tag exists.
-2. Test the install prompt, then each agent in `COMPATIBILITY.md`, in real sessions.
-3. Design per-branch status, so parallel branches stop conflicting in `STATUS.md`.
+1. Test the install prompt, then each agent in `COMPATIBILITY.md`, in real sessions.
+   Watch for placeholder lines left in `STATUS.md`: the hook only refuses a template
+   that is completely untouched.
+2. Build v0.2.0, per-branch status, adjusted for what the agent tests show. Design:
+   - A branch keeps its handoff in `.kneeboard/branch.md`. Its last step before merging
+     is to fold that into `STATUS.md` and delete the note, in one commit.
+   - `hook`: a commit passes if it updates the note or `STATUS.md`. The note gets the
+     same content checks, and deleting it doesn't count as an update.
+   - `ci`: fails while the note exists, on draft pull requests too.
+   - `check`: prints this branch's note and the "Now" section of a few other active
+     branches, and warns if a note has reached main.
 
 ## Blocked
 
@@ -36,4 +41,8 @@ Nothing.
 - The hook check reads config, never runs it, so a line without `|| exit 1` can still
   look active. Running it would set off the project's linters; CI is the backstop.
 - Hook managers (husky, pre-commit, lefthook) get instructions, never automatic edits.
+- Per-branch status folds before the merge, not after: GitHub's merge button runs no
+  hooks, and folding on main would need a direct push or a second pull request.
+- One fixed note file, not one per branch name: it never reaches main, so branches
+  don't collide and there are no names to map. Stacked branches can still conflict.
 - Markdown-only commits are exempt, so typo fixes stay cheap.
