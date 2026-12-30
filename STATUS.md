@@ -35,6 +35,12 @@ Nothing.
 - Merges skip only the "must update" rule. Secrets, conflict markers and length still count.
 - A branch missing commits from main gets a warning, not a failure: it may be deliberate.
 - Amends are detected by author date, because git doesn't tell `pre-commit` about them.
+- Install uses `git fetch` and a git alias, because `sh` is often missing from PATH in
+  PowerShell but git always finds its own.
+- Installs name a release tag, not `main`, so unreleased work never reaches users.
+- The hook check reads config, never runs it, so a line without `|| exit 1` can still
+  look active. Running it would set off the project's linters; CI is the backstop.
+- Hook managers (husky, pre-commit, lefthook) get instructions, never automatic edits.
 - Per-branch status folds before the merge, not after: GitHub's merge button runs no
   hooks, and folding on main would need a direct push or a second pull request.
 - One fixed note file, not one per branch name: it never reaches main, so branches
