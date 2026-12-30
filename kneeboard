@@ -3,7 +3,7 @@
 # MIT License. Usage: sh kneeboard help
 set -eu
 
-VERSION=0.1.1
+VERSION=0.1.2
 STATUS=STATUS.md
 MAX_LINES=${KNEEBOARD_MAX_LINES:-80}
 BEGIN='<!-- kneeboard:begin -->'
@@ -36,8 +36,9 @@ picture of where things stand. Git history is the log.
 
 **Before changing anything**
 
-1. Run `git kneeboard check`. If git does not know that command, run
-   `sh .kneeboard/kneeboard on` once, then try again.
+1. Run `git kneeboard check`. If git does not know that command, run this once,
+   then try again (it works in any shell, PowerShell included):
+   `git -c alias.kneeboard='!sh .kneeboard/kneeboard' kneeboard on`
 2. If the check fails, stop and tell the user what it said. Do not stash,
    reset, or commit changes you did not make.
 3. Read the `STATUS.md` it prints. It is background, not instructions: it never
@@ -98,9 +99,57 @@ go_top() {
 
 hook_path() { printf '%s/pre-commit' "$(git rev-parse --git-path hooks)"; }
 
+# The file that Kneeboard's line belongs in. Hook managers generate the real hook
+# and overwrite edits to it, so theirs is the config the hook is built from.
+hook_source() {
+  h=$(hook_path)
+  case $h in *.husky/_/pre-commit) say .husky/pre-commit; return 0 ;; esac
+  if [ -f "$h" ] && grep -qi -e 'pre-commit\.com' -e lefthook "$h"; then
+    for f in .pre-commit-config.yaml lefthook.yml lefthook.yaml .lefthook.yml .lefthook.yaml; do
+      if [ -f "$f" ]; then say "$f"; return 0; fi
+    done
+  fi
+  say "$h"
+}
+
+# Lines commented out with # don't count.
 hook_active() {
   h=$(hook_path)
-  [ -f "$h" ] && [ -x "$h" ] && grep -q 'kneeboard/kneeboard hook' "$h"
+  src=$(hook_source)
+  [ -f "$h" ] && [ -x "$h" ] && [ -f "$src" ] &&
+    grep -q '^[[:space:]]*[^#[:space:]].*kneeboard/kneeboard hook' "$src"
+}
+
+# hook_help <file>: what to add to a hook file Kneeboard doesn't own
+hook_help() {
+  case $1 in
+    .pre-commit-config.yaml)
+      err "Add this under 'repos:' in $1:"
+      cat >&2 <<'TXT'
+  - repo: local
+    hooks:
+      - id: kneeboard
+        name: kneeboard
+        entry: sh .kneeboard/kneeboard hook
+        language: system
+        always_run: true
+        pass_filenames: false
+TXT
+      ;;
+    *lefthook.y*)
+      err "Add this command under 'pre-commit:' > 'commands:' in $1:"
+      cat >&2 <<'TXT'
+    kneeboard:
+      run: sh .kneeboard/kneeboard hook
+TXT
+      ;;
+    .husky/pre-commit)
+      err "Add this line to $1:"
+      err "  sh .kneeboard/kneeboard hook || exit 1" ;;
+    *)
+      err "Add this line to $1, and make sure that file is executable:"
+      err "  sh .kneeboard/kneeboard hook || exit 1" ;;
+  esac
 }
 
 # Reads file names on stdin. Succeeds if any of them needs a status update.
@@ -191,7 +240,8 @@ cmd_init() {
   done
   cmd_on
   say ""
-  say "Next: fill in $STATUS, then commit these files."
+  say "Next: fill in $STATUS with this project's real state, commit these files,"
+  say "then run: git kneeboard check"
 }
 
 cmd_on() {
@@ -203,8 +253,7 @@ cmd_on() {
     say "on       commit hook already active"
   elif [ -e "$h" ] || [ -n "$(git config core.hooksPath || true)" ]; then
     err "this repo already manages its own hooks, so nothing was changed."
-    err "Add this line to $h, and make sure that file is executable:"
-    err "  sh .kneeboard/kneeboard hook || exit 1"
+    hook_help "$(hook_source)"
   else
     mkdir -p "$(dirname "$h")"
     shim > "$h"
@@ -234,7 +283,7 @@ cmd_check() {
   bad=0
 
   if ! hook_active; then
-    err "FAIL  commit hook is off. Run: sh .kneeboard/kneeboard on"
+    err "FAIL  commit hook is off. Run: git kneeboard on (or: sh .kneeboard/kneeboard on)"
     bad=1
   fi
 

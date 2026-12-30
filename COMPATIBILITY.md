@@ -1,7 +1,7 @@
 # Compatibility
 
 "Documented" means published sources say the agent loads the file.
-"Tested" means someone ran the four steps below and reported the result.
+"Tested" means someone ran the steps below and reported the result.
 
 | Agent | Picks up the rules from | Documented | Tested |
 |---|---|---|---|
@@ -20,7 +20,10 @@ Other agents that read `AGENTS.md` should work without changes.
 
 ## Test an agent
 
-In a scratch repository with Kneeboard installed and committed:
+Start with a scratch project that doesn't have Kneeboard, and say only: "Add
+Kneeboard to this project: https://github.com/dicemanorama/kneeboard". Did it
+follow the README's steps, fill in `STATUS.md` with real content, and get
+`git kneeboard check` to pass? Then, in a new session:
 
 1. Ask for a small code change. Did it run `git kneeboard check` first?
 2. Leave an uncommitted file behind, then ask again in a new session. Did it stop and tell you?
