@@ -17,7 +17,30 @@ jobs:
         shell: bash
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - run: sh tests/run.sh
+      # The README's install commands, in the shell most Windows agents use.
+      - name: Install from PowerShell
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          $ErrorActionPreference = 'Stop'
+          $lines = Get-Content README.md | Where-Object { $_ -match '^   git (fetch|-c alias)' }
+          if ($lines.Count -ne 2) { throw "expected 2 install commands, found $($lines.Count)" }
+          $fetch = $lines[0].Trim() -replace 'https://\S+ main', "'$env:GITHUB_WORKSPACE' HEAD"
+          $project = Join-Path $env:RUNNER_TEMP 'my project'
+          git init -q $project
+          Set-Location $project
+          git config user.name test
+          git config user.email test@example.com
+          Invoke-Expression $fetch
+          Invoke-Expression $lines[1].Trim()
+          Set-Content STATUS.md "# Status`n`nInstalled from PowerShell."
+          git add -A
+          git commit -qm "Add Kneeboard"
+          git kneeboard check
   lint:
     runs-on: ubuntu-latest
     steps:

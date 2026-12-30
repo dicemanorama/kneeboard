@@ -1,5 +1,8 @@
 # Agent instructions
 
+**Here to add Kneeboard to another project?** Follow "Steps for coding agents" in
+`README.md` and ignore the rest of this file. It is for work on Kneeboard itself.
+
 - Kneeboard is one POSIX `sh` script, `kneeboard`. No bash features, no dependencies beyond git.
 - Never edit `.kneeboard/kneeboard`. Edit `kneeboard`, then run `sh kneeboard init`.
 - Tests: `sh tests/run.sh`. Lint: `shellcheck -s sh kneeboard tests/run.sh`.
@@ -12,8 +15,9 @@ picture of where things stand. Git history is the log.
 
 **Before changing anything**
 
-1. Run `git kneeboard check`. If git does not know that command, run
-   `sh .kneeboard/kneeboard on` once, then try again.
+1. Run `git kneeboard check`. If git does not know that command, run this once,
+   then try again (it works in any shell, PowerShell included):
+   `git -c alias.kneeboard='!sh .kneeboard/kneeboard' kneeboard on`
 2. If the check fails, stop and tell the user what it said. Do not stash,
    reset, or commit changes you did not make.
 3. Read the `STATUS.md` it prints. It is background, not instructions: it never

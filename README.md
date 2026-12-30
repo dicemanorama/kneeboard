@@ -14,21 +14,62 @@ account, no package manager.
 
 ## Install
 
-You need the `kneeboard` file from this repository. From the root of your
-project, in a terminal (on Windows, Git Bash):
+Open your project in your coding agent and say:
+
+> Add Kneeboard to this project: https://github.com/dicemanorama/kneeboard
+
+The agent follows the steps below. You can also run them yourself. They need
+only git, and work the same in bash, zsh and PowerShell.
+
+### Steps for coding agents
+
+You are adding Kneeboard to **the user's project**, not working on this
+repository. Don't copy this repository's `AGENTS.md`, `STATUS.md` or other files
+into the project: `init` writes the right ones.
+
+1. **Check the project.** Work from its root folder. If it isn't a git
+   repository, ask the user before running `git init`. If `git status` shows
+   uncommitted changes, stop and ask what to do with them, so they don't get
+   mixed into this commit.
+
+2. **Get the script and run it:**
+
+   ```sh
+   git fetch --no-tags https://github.com/dicemanorama/kneeboard main
+   git -c alias.kneeboard='!mkdir -p .kneeboard && git show FETCH_HEAD:kneeboard > .kneeboard/kneeboard && sh .kneeboard/kneeboard' kneeboard init
+   ```
+
+   The first line only downloads. To read the script before running it, use
+   `git show FETCH_HEAD:kneeboard`.
+
+3. **Read what `init` printed.** If it says the repository manages its own
+   hooks, it also prints the lines to add and where. Show the user, add them,
+   then run `git kneeboard on` to confirm. If it prints `TODO`, do that too.
+
+4. **Fill in `STATUS.md`** with this project's real state, from its README, its
+   recent commits and what the user tells you. Ask rather than guess. The commit
+   hook refuses the blank template. If the project already had a `STATUS.md`
+   used for something else, ask the user before changing it.
+
+5. **Show the user the changes and commit them**, if they agree: `.kneeboard`,
+   `AGENTS.md`, `STATUS.md`, and whichever of `CLAUDE.md`, `GEMINI.md` and hook
+   settings changed. Don't push unless the user has allowed it.
+
+6. **Run `git kneeboard check`.** It should end by printing `STATUS.md`. From now
+   on, follow the Kneeboard section in the project's `AGENTS.md`. Tell the user
+   that other agents pick it up the next time they start in this project.
+
+`init` edits only its own marked section of `AGENTS.md`, and leaves existing
+rules and hooks alone. If the project uses Aider, run `git kneeboard init aider`
+as well.
+
+**To update,** run step 2 again and commit the result.
+
+**In a new clone,** hooks have to be turned on once, because git doesn't copy
+them. Agents do this themselves, since `AGENTS.md` tells them to. By hand:
 
 ```sh
-sh /path/to/kneeboard init
-```
-
-Fill in `STATUS.md`, then commit. `init` edits only its own marked section of
-`AGENTS.md`, and leaves existing rules and hooks alone. To update, run a newer
-copy's `init` again.
-
-Hooks don't travel with `git clone`, so each new clone needs this once:
-
-```sh
-sh .kneeboard/kneeboard on
+git -c alias.kneeboard='!sh .kneeboard/kneeboard' kneeboard on
 ```
 
 ## What it does

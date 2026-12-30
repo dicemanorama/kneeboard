@@ -4,12 +4,13 @@
 
 ## Now
 
-v0.1.1 is written: merges are now checked, stale branches are flagged, and blank
-status pages are refused. CI passes on Linux, macOS and Windows.
+v0.1.2 lets a user install Kneeboard by giving any agent this repository's link.
+The README holds the steps, and the tests run those exact commands, in PowerShell
+too. No real agent has been tried yet.
 
 ## Next
 
-1. Test each agent in `COMPATIBILITY.md` with a real session.
+1. Test the install prompt, then each agent in `COMPATIBILITY.md`, in real sessions.
 2. Design per-branch status, so parallel branches stop conflicting in `STATUS.md`.
 
 ## Blocked
@@ -25,4 +26,7 @@ Nothing.
 - Merges skip only the "must update" rule. Secrets, conflict markers and length still count.
 - A branch missing commits from main gets a warning, not a failure: it may be deliberate.
 - Amends are detected by author date, because git doesn't tell `pre-commit` about them.
+- Install uses `git fetch` and a git alias, because `sh` is often missing from PATH in
+  PowerShell but git always finds its own.
+- Hook managers (husky, pre-commit, lefthook) get instructions, never automatic edits.
 - Markdown-only commits are exempt, so typo fixes stay cheap.
