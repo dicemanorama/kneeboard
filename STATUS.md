@@ -8,6 +8,9 @@ v0.1.2 is released: a user can install Kneeboard by giving any agent this
 repository's link. The README's install commands were run on Linux against the real
 tag and work. No real agent has been tried yet.
 
+The README has a hero image. The same file is meant for GitHub's social preview, which
+only the owner can upload, under Settings > General > Social preview.
+
 ## Next
 
 1. Test the install prompt, then each agent in `COMPATIBILITY.md`, in real sessions.
@@ -47,3 +50,5 @@ Nothing.
 - One fixed note file, not one per branch name: it never reaches main, so branches
   don't collide and there are no names to map. Stacked branches can still conflict.
 - Markdown-only commits are exempt, so typo fixes stay cheap.
+- One 1280x640 JPEG serves as both README hero and social preview: it fits GitHub's 1 MB
+  limit, and every install fetches this repository, so images stay few and small.
