@@ -10,6 +10,7 @@
 | Cursor | `AGENTS.md` | [Yes](https://agents.md) | Not yet |
 | GitHub Copilot coding agent | `AGENTS.md` | [Yes](https://agents.md) | Not yet |
 | Gemini CLI | `GEMINI.md`, which imports `AGENTS.md` | [Yes](https://geminicli.com/docs/cli/gemini-md/) | Not yet |
+| Grok Build | `AGENTS.md` | [Yes](https://docs.x.ai/build/features/project-rules) | Not yet |
 | Aider | `.aider.conf.yml` (run `init aider`) | [Yes](https://aider.chat/docs/usage/conventions.html) | Not yet |
 
 Newer Claude Code versions (2.1.277 and later) can read `AGENTS.md` directly,
