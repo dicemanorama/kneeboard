@@ -5,14 +5,12 @@
 ## Now
 
 v0.1.1 is written: merges are now checked, stale branches are flagged, and blank
-status pages are refused. The test suite passes on Linux. macOS and Windows are covered
-by CI, which has not run yet.
+status pages are refused. CI passes on Linux, macOS and Windows.
 
 ## Next
 
-1. Get the first CI run green on all three systems.
-2. Test each agent in `COMPATIBILITY.md` with a real session.
-3. Design per-branch status, so parallel branches stop conflicting in `STATUS.md`.
+1. Test each agent in `COMPATIBILITY.md` with a real session.
+2. Design per-branch status, so parallel branches stop conflicting in `STATUS.md`.
 
 ## Blocked
 
