@@ -35,12 +35,12 @@ into the project: `init` writes the right ones.
 2. **Get the script and run it:**
 
    ```sh
-   git fetch --no-tags https://github.com/dicemanorama/kneeboard main
+   git fetch --no-tags https://github.com/dicemanorama/kneeboard v0.1.2
    git -c alias.kneeboard='!mkdir -p .kneeboard && git show FETCH_HEAD:kneeboard > .kneeboard/kneeboard && sh .kneeboard/kneeboard' kneeboard init
    ```
 
-   The first line only downloads. To read the script before running it, use
-   `git show FETCH_HEAD:kneeboard`.
+   The first line only downloads, and `v0.1.2` is the release to install.
+   To read the script before running it, use `git show FETCH_HEAD:kneeboard`.
 
 3. **Read what `init` printed.** If it says the repository manages its own
    hooks, it also prints the lines to add and where. Show the user, add them,
@@ -63,7 +63,8 @@ into the project: `init` writes the right ones.
 rules and hooks alone. If the project uses Aider, run `git kneeboard init aider`
 as well.
 
-**To update,** run step 2 again and commit the result.
+**To update,** run step 2 as written in the latest version of this README, which
+names the newest release, and commit the result.
 
 **In a new clone,** hooks have to be turned on once, because git doesn't copy
 them. Agents do this themselves, since `AGENTS.md` tells them to. By hand:

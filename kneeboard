@@ -112,10 +112,12 @@ hook_source() {
   say "$h"
 }
 
+# Lines commented out with # don't count.
 hook_active() {
   h=$(hook_path)
   src=$(hook_source)
-  [ -f "$h" ] && [ -x "$h" ] && [ -f "$src" ] && grep -q 'kneeboard/kneeboard hook' "$src"
+  [ -f "$h" ] && [ -x "$h" ] && [ -f "$src" ] &&
+    grep -q '^[[:space:]]*[^#[:space:]].*kneeboard/kneeboard hook' "$src"
 }
 
 # hook_help <file>: what to add to a hook file Kneeboard doesn't own
