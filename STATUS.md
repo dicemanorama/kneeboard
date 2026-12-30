@@ -11,6 +11,7 @@ tag and work. No real agent has been tried yet.
 ## Next
 
 1. Test the install prompt, then each agent in `COMPATIBILITY.md`, in real sessions.
+   First up: Claude Code, Codex and Grok Build, taking turns on a small scratch app.
    Watch for placeholder lines left in `STATUS.md`: the hook only refuses a template
    that is completely untouched.
 2. Build v0.2.0, per-branch status, adjusted for what the agent tests show. Design:
