@@ -1,3 +1,5 @@
+![Kneeboard. One page. Every agent. Always current.](.github/assets/kneeboard-hero.jpg)
+
 # Kneeboard
 
 **One page every coding agent reads before it touches your project, and can't quietly skip updating.**
